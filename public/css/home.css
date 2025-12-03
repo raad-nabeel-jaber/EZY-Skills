@@ -1,0 +1,1385 @@
+* {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+        }
+
+        /* --- القسم الأيسر: النصوص والبحث --- */
+        .left-content {
+            flex: 1;
+            min-width: 300px;
+            padding-right: 50px;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            color: #003366; /* الأزرق الداكن */
+            line-height: 1.2;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        p.subtitle {
+            font-size: 1.1rem;
+            color: #888;
+            margin-bottom: 30px;
+            max-width: 400px;
+        }
+
+        /* شريط البحث */
+        .search-box {
+            display: flex;
+            background: #f2f4f8;
+            padding: 5px;
+            border-radius: 8px;
+            max-width: 450px;
+            margin-bottom: 30px;
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            padding: 15px;
+            font-size: 1rem;
+            outline: none;
+            color: #555;
+        }
+
+        .search-box button {
+            background-color: #003366;
+            color: white;
+            border: none;
+            padding: 0 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.6rem;
+        }
+
+        /* التصنيفات (Tags) */
+        .tags-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            max-width: 500px;
+        }
+
+        .tag {
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .tag.orange {
+            background-color: #FF8C42; /* البرتقالي */
+            color: white;
+        }
+
+        .tag.gray {
+            background-color: #f2f4f8;
+            color: #888;
+        }
+
+        .tag:hover {
+            opacity: 0.8;
+        }
+
+        /* --- القسم الأيمن: الصورة والأشكال --- */
+        .right-visuals {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+            height: 500px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* الأشكال الخلفية */
+        .circle-blue {
+            position: absolute;
+            width: 350px;
+            height: 350px;
+            background-color: #0044cc;
+            border-radius: 50%;
+            z-index: -3;
+            right: 50px;
+            top: 50px;
+        }
+
+        .ring-orange {
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border: 50px solid #FF8C42;
+            border-radius: 50%;
+            z-index: -2;
+            top: -30px;
+            right: 50px;
+        }
+
+        /* مكان الصورة الفارغ */
+        .image-placeholder-area {
+            width: 300px;
+            height: 400px;
+            border: 2px dashed #ccc;
+            background-color: rgba(255, 255, 255, 0.5);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #888;
+            font-weight: bold;
+            z-index: 1; /* فوق الأشكال */
+            position: relative;
+        }
+        
+        /* هذا الكلاس ستستخدمه عند إضافة الصورة الحقيقية */
+        .user-img {
+            max-width: 100%;
+            height: auto;
+            /* قم بإزالة التعليق أدناه عند وضع الصورة لتناسب المكان */
+            /* position: absolute; bottom: 0; */
+        }
+
+        /* البطاقات العائمة */
+        .floating-card {
+            position: absolute;
+            background: white;
+            padding: 15px;
+            border-radius: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 5;
+            min-width: 200px;
+        }
+
+        .card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .icon-blue { background-color: #0044cc; }
+        .icon-orange { background-color: #FF8C42; }
+
+        .card-text h4 {
+            font-size: 0.95rem;
+            color: #333;
+            margin-bottom: 2px;
+        }
+
+        .card-text span {
+            font-size: 0.75rem;
+            color: #666;
+        }
+
+        /* مواضع البطاقات */
+        .card-1 {
+            top: 40%;
+            left: -20px;
+        }
+
+        .card-2 {
+            bottom: 20%;
+            left: -20px;
+        }
+
+        /* علامة Best Seller */
+        .best-seller {
+            position: absolute;
+            top: -30px;
+            left: 0;
+            background-color: #FF8C42;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 5px 5px 0 0;
+            font-size: 0.8rem;
+            font-weight: bold;
+        }
+
+        .img1 {
+            max-width: 400px;
+            height: auto;
+            position: absolute;
+            left: 110px;
+            bottom: -10px;
+        }
+        /* استجابة للشاشات الصغيرة */
+        @media (max-width: 768px) {
+            h1 { font-size: 2.5rem; }
+            .container { flex-direction: column; text-align: center; }
+            .left-content { padding-right: 0; margin-bottom: 50px; }
+            .tags-container { justify-content: center; }
+            .search-box { margin: 0 auto 30px auto; }
+            .right-visuals { width: 100%; }
+            .circle-blue { right: 50%; transform: translateX(50%); }
+            .ring-orange { right: 40%; }
+        }
+
+
+        /* الحاوية الرئيسية للبطاقة */
+        .card-container {
+            background-color: #F0F4F9;
+            padding: 20px 5px 10px 38px;
+            border-radius: 12px;
+            width: 320px;
+            position: relative;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.05);
+            margin-top: 30px;
+            left: -250px;
+            top: 40px;
+            z-index: 1;
+        }
+
+        /* تصميم شارة Best Seller */
+        .badge {
+            background-color: #FF8C42; /* اللون البرتقالي */
+            color: white;
+            font-weight: 600;
+            font-size: 0.9rem;
+            padding: 10px 30px;
+            border-radius: 10px;
+            position: absolute;
+            top: -25px; /* رفع الشارة للأعلى لتخرج من الإطار */
+            left: 50%;
+            transform: translateX(-50%); /* توسيط الشارة */
+            white-space: nowrap;
+            box-shadow: 0 4px 10px rgba(255, 140, 66, 0.3);
+        }
+
+        /* تنسيق العناصر داخل القائمة */
+        .list-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .list-item:last-child {
+            margin-bottom: 0;
+        }
+
+        /* مربع الأيقونة الملون */
+        .icon-box {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-right: 15px;
+            font-size: 0.9rem;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .blue-bg {
+            background-color: #003399; /* الأزرق */
+        }
+
+        .orange-bg {
+            background-color: #FF8C42; /* البرتقالي */
+        }
+
+        /* النصوص */
+        .content h3 {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #002244;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .reviews {
+            display: flex;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #002244;
+            font-weight: 500;
+        }
+
+        .reviews i {
+            color: #FF8C42; /* لون النجمة */
+            margin-right: 5px;
+            border: 1px solid #FF8C42;
+            padding: 3px;
+            border-radius: 50%;
+            font-size: 0.6rem;
+            width: 14px;
+            height: 14px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .main-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 1100px;
+            gap: 50px;
+        }
+
+        /* --- القسم الأيسر (النص والنقاط) --- */
+        .left-content {
+            flex: 1;
+            position: relative;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            font-weight: 700;
+        }
+
+        .text-dark {
+            color: #003366; /* الأزرق الداكن */
+            display: block;
+        }
+
+        .text-orange {
+            color: #FF8C42; /* البرتقالي */
+            display: block;
+        }
+
+        /* رسمة النقاط البرتقالية في الأسفل */
+        .dots-decoration {
+            margin-top: 40px;
+            display: grid;
+            grid-template-columns: repeat(8, 10px);
+            gap: 8px;
+        }
+
+        .dot-dec {
+            width: 8px;
+            height: 8px;
+            background-color: #FF8C42;
+            border-radius: 50%;
+        }
+
+        /* --- القسم الأيمن (السلايد شو) --- */
+        .right-slideshow {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 500px;
+        }
+
+        /* إطار البطاقة */
+        .card-frame {
+            width: 100%;
+            height: 300px; /* ارتفاع ثابت للبطاقة */
+            background-color: #FFF5EC; /* لون الخلفية البيج الفاتح */
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+        }
+
+        /* اللوجو الثابت فوق الصور */
+        .static-logo {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            z-index: 10;
+            width: 100px; /* حجم اللوجو، عدله حسب حاجتك */
+            height: auto;
+        }
+
+        /* حاوية الصور المتحركة */
+        .slides-wrapper {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        /* تنسيق الشريحة الواحدة */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0; /* مخفية افتراضياً */
+            transition: opacity 0.8s ease-in-out;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* الشريحة النشطة */
+        .slide.active {
+            opacity: 1; /* ظاهرة */
+        }
+
+        /* تنسيق الصورة داخل الشريحة */
+        .slide img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+        /* مؤشرات الحركة أسفل البطاقة */
+        .indicators {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .indicator-dot {
+            width: 30px;
+            height: 6px;
+            background-color: #DDDDDD; /* لون رمادي */
+            border-radius: 3px;
+            transition: background-color 0.3s ease;
+        }
+
+        .indicator-dot.active {
+            background-color: #FF8C42; /* لون برتقالي للنشط */
+        }
+
+        /* --- تجاوب للشاشات الصغيرة --- */
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+                text-align: center;
+                gap: 30px;
+            }
+            
+            h1 { font-size: 2.5rem; }
+            
+            .dots-decoration {
+                justify-content: center;
+                margin-top: 20px;
+            }
+
+            .right-slideshow { width: 100%; }
+            
+            .slide { padding: 60px 20px 20px 20px; } /* تعديل المساحة للشاشات الصغيرة */
+        }
+
+        .skill-section {
+            padding: 80px 20px;
+            background: #ffffff;
+        }
+
+        .skill-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .skill-content-wrapper {
+            display: flex;
+            align-items: center;
+            padding: 60px;
+            gap: 60px;
+        }
+
+        .skill-left-section {
+            flex: 1;
+        }
+
+        .skill-header-tag {
+            color: #ff8c42;
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .skill-main-title {
+            font-size: 48px;
+            font-weight: 700;
+            color: #1a4d8f;
+            line-height: 1.2;
+            margin-bottom: 50px;
+        }
+
+        .skill-options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+        }
+
+        .skill-option-card {
+            display: flex;
+            flex-direction: column;
+
+            gap: 15px;
+        }
+
+        .skill-option-header {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .skill-option-number {
+            font-size: 20px;
+            font-weight: 700;
+            color: #1a4d8f;
+        }
+
+        .skill-icon-box {
+            width: 80px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent; /* removed colored/white background */
+            border-radius: 0; /* remove rounded box look */
+            border: none; /* remove border */
+            box-shadow: none;
+        }
+
+        .skill-icon-box svg {
+            width: 45px;
+            height: 45px;
+            stroke: #ff8c42;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        /* Ensure PNG images used for skill icons fit inside the icon box */
+        .skill-icon-box img {
+            width: 70px;
+            height: 70px;
+            display: block;
+            object-fit: contain;
+        }
+
+        .skill-option-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2c3e50;
+            text-align: center;
+            line-height: 1.4;
+
+        }
+
+        .skill-right-section {
+            flex: 1;
+            position: relative;
+        }
+
+        .skill-illustration-container {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        /* View All Courses button style (used on home page) */
+        .view-courses-btn {
+    display: inline-block;
+    background: #003d7a;
+    color: #ffffff;
+    padding: 7px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 400;
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.12);
+    margin-bottom: 20px;
+        }
+
+        .view-courses-btn:hover {
+            background: #063a5f;
+        }
+
+        .skill-illustration-placeholder {
+            width: 100%;
+            max-width: 500px;
+            height: 400px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            text-align: center;
+            padding: 20px;
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.4);
+        }
+
+        .skill-illustration-image {
+            width: 100%;
+            max-width: 500px;
+            height: auto;
+            border-radius: 20px;
+        }
+
+        @media (max-width: 968px) {
+            .skill-content-wrapper {
+                flex-direction: column;
+                padding: 40px 30px;
+            }
+
+            .skill-main-title {
+                font-size: 36px;
+            }
+
+            .skill-options-grid {
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .skill-section {
+                padding: 40px 20px;
+            }
+
+            .skill-content-wrapper {
+                padding: 30px 20px;
+            }
+
+            .skill-main-title {
+                font-size: 28px;
+            }
+
+            .skill-options-grid {
+                grid-template-columns: 1fr;
+                gap: 25px;
+            }
+
+            .skill-option-title {
+                padding-left: 0;
+            }
+        }
+
+
+        .works-section {
+            padding: 80px 20px;
+            background: #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .works-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .works-header {
+            text-align: center;
+            margin-bottom: -30px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .works-title {
+            background: linear-gradient(135deg, #ff8c42 0%, #ff6b35 100%);
+            color: white;
+            font-size: 32px;
+            font-weight: 700;
+            padding: 6px 60px;
+            border-radius: 50px;
+            display: inline-block;
+            box-shadow: 0 10px 30px rgba(255, 140, 66, 0.3);
+        }
+
+        .works-main-box {
+            background: linear-gradient(135deg, #003d7a 0%, #00578f 100%);
+            border-radius: 40px;
+            padding: 80px 60px 60px;
+            position: relative;
+        }
+
+        .works-image-container {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .works-main-image {
+            width: 100%;
+            max-width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .works-decorative-dots {
+            position: absolute;
+            bottom: -50px;
+            left: 40px;
+            display: grid;
+            grid-template-columns: repeat(4, 10px);
+            gap: 10px;
+            z-index: 1;
+        }
+
+        .works-decorative-dots span {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ff8c42;
+        }
+
+        .works-decorative-dots span:nth-child(n+9) {
+            background: #ffc299;
+        }
+
+        .works-decorative-circle {
+            position: absolute;
+            top: -80px;
+            right: -80px;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff8c42 0%, #ff6b35 100%);
+            opacity: 0.9;
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+            .works-title {
+                font-size: 24px;
+                padding: 12px 40px;
+            }
+
+            .works-main-box {
+                padding: 60px 30px 40px;
+                border-radius: 30px;
+            }
+
+            .works-decorative-circle {
+                width: 150px;
+                height: 150px;
+                top: -50px;
+                right: -50px;
+            }
+
+            .works-decorative-dots {
+                left: 20px;
+                bottom: -30px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .works-section {
+                padding: 40px 15px;
+            }
+
+            .works-title {
+                font-size: 20px;
+                padding: 10px 30px;
+            }
+
+            .works-main-box {
+                padding: 50px 20px 30px;
+                border-radius: 20px;
+            }
+        }
+
+                .riing-orange {
+    position: absolute;
+    width: 250px;
+    height: 250px;
+    border: 45px solid #FF8C42;
+    border-radius: 50%;
+    top: -70px;
+    right: -100px;
+        }
+
+          .achievements-section {
+            padding: 80px 20px;
+            background: #f5f5f5;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .achievements-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .achievements-title {
+            text-align: center;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 60px;
+            color: #003d7a;
+        }
+
+        .achievements-title span {
+            color: #ff8c42;
+        }
+
+        .achievements-content {
+            display: flex;
+            align-items: center;
+            gap: 80px;
+            position: relative;
+        }
+
+        .achievements-left {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .achievements-illustration {
+            width: 100%;
+            max-width: 450px;
+            height: auto;
+        }
+
+        .achievements-right {
+            flex: 1;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 25px;
+            position: relative;
+        }
+
+        .achievement-card {
+            background: white;
+            border-radius: 20px;
+            padding: 35px 30px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .achievement-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        .achievement-number {
+            font-size: 72px;
+            font-weight: 800;
+            color: #ff8c42;
+            line-height: 1;
+            margin-bottom: 15px;
+        }
+
+        .achievement-icon-text {
+            display: flex;
+            align-items: center;
+            gap: 35px;
+            margin-top: 10px;
+        }
+        .achievement-icon {
+            width: 30px;
+            height: 30px;
+            flex-shrink: 0;
+        }
+
+        .achievement-icon svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .achievement-text {
+            font-size: 16px;
+            font-weight: 600;
+            color: #2c3e50;
+            line-height: 1.4;
+        }
+
+        .achievement-card-large {
+            grid-column: 1 / -1;
+        }
+
+        .achievement-card-large .achievement-number {
+            font-size: 80px;
+            color: #003d7a;
+        }
+
+        .achievement-card-large .achievement-content {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            width: 100%;
+            justify-content: center;
+        }
+
+        .achievements-decorative-dots {
+            position: absolute;
+            bottom: -20px;
+            right: -20px;
+            display: grid;
+            grid-template-columns: repeat(6, 8px);
+            gap: 12px;
+            opacity: 0.6;
+        }
+
+        .achievements-decorative-dots span {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #7a9cc6;
+        }
+
+        @media (max-width: 1024px) {
+            .achievements-content {
+                flex-direction: column;
+                gap: 50px;
+            }
+
+            .achievements-right {
+                width: 100%;
+                max-width: 600px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .achievements-title {
+                font-size: 32px;
+            }
+
+            .achievements-right {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+
+            .achievement-card-large {
+                grid-column: 1;
+            }
+
+            .achievement-number {
+                font-size: 56px;
+            }
+
+            .achievement-card-large .achievement-number {
+                font-size: 60px;
+            }
+
+            .achievement-card {
+                padding: 25px 20px;
+            }
+        }
+        <style>
+        .mentors-section {
+            padding: 80px 20px;
+            background: #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .mentors-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            position: relative;
+        }
+
+        .mentors-title {
+            font-size: 48px;
+            font-weight: 700;
+            line-height: 1.2;
+            margin-bottom: 60px;
+            padding-left: 120px;
+            margin-top: 60px;
+        }
+
+        .mentors-title-line1 {
+            color: #003d7a;
+            display: block;
+        }
+
+        .mentors-title-line2 {
+            color: #ff8c42;
+            display: block;
+        }
+
+        .mentors-content {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            position: relative;
+        }
+
+        .mentors-decorative-circle {
+            position: absolute;
+            left: -80px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            border: 40px solid #ff8c42;
+            opacity: 0.3;
+        }
+
+        .mentors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 30px;
+            flex: 1;
+            position: relative;
+            z-index: 2;
+            margin-bottom: 100px;
+        }
+
+        .mentor-card {
+            background: white;
+            border-radius: 20px;
+            padding: 40px 30px;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.08);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .mentor-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        .mentor-badge {
+            position: absolute;
+            top: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #ff8c42 0%, #ff6b35 100%);
+            color: white;
+            padding: 8px 25px;
+            border-radius: 25px;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 5px 15px rgba(255, 140, 66, 0.4);
+        }
+
+        .mentor-badge svg {
+            width: 16px;
+            height: 16px;
+            fill: white;
+        }
+
+        .mentor-header {
+            display: flex;
+            gap: 25px;
+            align-items: flex-start;
+            margin-bottom: 20px;
+        }
+
+        .mentor-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 0;
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+        }
+
+        .mentor-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .mentor-info {
+            flex: 1;
+        }
+
+        .mentor-name {
+            font-size: 28px;
+            font-weight: 700;
+            color: #1a1a1a;
+            margin-bottom: 5px;
+        }
+
+        .mentor-specialty {
+            font-size: 14px;
+            font-weight: 600;
+            color: #ff8c42;
+            margin-bottom: 12px;
+        }
+
+        .mentor-rating {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .mentor-stars {
+            display: flex;
+            gap: 3px;
+        }
+
+        .mentor-stars svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .star-filled {
+            fill: #ffc107;
+        }
+
+        .star-empty {
+            fill: #e0e0e0;
+        }
+
+        .mentor-reviews {
+            font-size: 13px;
+            color: #666;
+            font-weight: 500;
+        }
+
+        .mentor-stats {
+            display: flex;
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+
+        .mentor-stat {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .mentor-stat svg {
+            width: 18px;
+            height: 18px;
+            stroke: #ff8c42;
+            fill: none;
+        }
+
+        .mentor-description {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #555;
+        }
+
+        @media (max-width: 1024px) {
+            .mentors-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .mentors-decorative-circle {
+                width: 200px;
+                height: 200px;
+                left: -50px;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .mentors-title {
+                font-size: 32px;
+            }
+
+            .mentor-card {
+                padding: 35px 20px;
+            }
+
+            .mentor-name {
+                font-size: 22px;
+            }
+
+            .mentors-decorative-circle {
+                display: none;
+            }
+        }
+                .certifications-section {
+            padding: 80px 20px;
+            background: #ffffff;
+            position: relative;
+        }
+
+        .certifications-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .certifications-title {
+            text-align: center;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 60px;
+        }
+
+        .certifications-title-text {
+            color: #003d7a;
+        }
+
+        .certifications-title-highlight {
+            color: #ff8c42;
+        }
+
+        .certifications-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            justify-items: center;
+            align-items: center;
+            margin-bottom: 100px;
+        }
+
+        .certification-item {
+            width: 180px;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s ease;
+        }
+
+        .certification-item:hover {
+            transform: scale(1.1);
+        }
+
+        .certification-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .collaborations-section {
+            padding: 60px 20px 80px;
+            position: relative;
+        }
+
+        .collaborations-decorative-dots {
+            position: absolute;
+            left: -20px;
+            top: 0%;
+            transform: translateY(-50%);
+            display: grid;
+            grid-template-columns: repeat(4, 10px);
+            gap: 10px;
+        }
+
+        .collaborations-decorative-dots span {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #ff8c42;
+        }
+
+        .collaborations-title {
+            text-align: center;
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 60px;
+        }
+
+        .collaborations-title-text {
+            color: #003d7a;
+        }
+
+        .collaborations-title-highlight {
+            color: #ff8c42;
+        }
+
+        .collaborations-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 50px;
+            justify-items: center;
+            align-items: center;
+        }
+
+        .collaboration-item {
+            width: 200px;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            transition: transform 0.3s ease;
+        }
+
+        .collaboration-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .collaboration-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        @media (max-width: 768px) {
+            .certifications-title,
+            .collaborations-title {
+                font-size: 32px;
+            }
+
+            .certifications-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 30px;
+            }
+
+            .certification-item {
+                width: 140px;
+                height: 140px;
+            }
+
+            .collaborations-grid {
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+                gap: 35px;
+            }
+
+            .collaboration-item {
+                width: 160px;
+                height: 100px;
+            }
+
+            .collaborations-decorative-dots {
+                left: 20px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .certifications-title,
+            .collaborations-title {
+                font-size: 26px;
+            }
+
+            .certifications-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .collaborations-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .collaboration-logo{
+                max-width:100%;
+        }

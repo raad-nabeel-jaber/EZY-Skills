@@ -1,0 +1,150 @@
+body {
+            background-color: #fcfcfc;
+            display: flex;
+            justify-content: center;
+            
+            flex-direction: column;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        a {
+            text-decoration: none;
+        }
+
+        /* --- Main Layout --- */
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            text-align: center;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- Heading Style --- */
+        h1.main-title {
+            color: #0d3b66; /* Navy Blue */
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            font-weight: 800;
+        }
+
+        h1.main-title span {
+            color: #ff8552; /* Orange */
+        }
+
+        /* --- Content Grid (Card + Illustration) --- */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        /* --- Left Side: Selection Card --- */
+        .selection-card {
+            background: white;
+            padding: 50px 40px;
+            border-radius: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+            text-align: center;
+            border: 1px solid #f0f0f0;
+            min-height: 450px; /* Ensure height matches design */
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .selection-card h2 {
+            font-size: 1.2rem;
+            color: #000;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        .buttons-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        /* --- The Big Buttons --- */
+        .choice-btn {
+            width: 140px;
+            height: 200px;
+            border-radius: 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            line-height: 1.2;
+            padding: 20px;
+        }
+
+        .choice-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        /* Orange Solid Button */
+        .btn-filled {
+            background-color: #f58634;
+            color: white;
+            border: none;
+        }
+
+        /* Blue Outline Button */
+        .btn-outlined {
+            background-color: white;
+            color: #0d3b66;
+            border: 2px solid #2851c4;
+        }
+
+        /* --- Right Side: Illustration Placeholder --- */
+        .illustration-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .illustration-container img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* Temporary placeholder if you don't have the image yet */
+        .img-placeholder {
+            width: 100%;
+            height: 350px;
+            background-color: #edf2f7;
+            border-radius: 20px;
+            border: 2px dashed #cbd5e0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #718096;
+            font-weight: 500;
+        }
+
+        /* --- Mobile Responsive --- */
+        @media (max-width: 768px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+            .buttons-wrapper {
+                gap: 10px;
+            }
+            .choice-btn {
+                width: 120px;
+                height: 160px;
+                font-size: 1rem;
+            }
+            .illustration-container {
+                order: -1; /* Puts image on top on mobile */
+                margin-bottom: 30px;
+            }
+        }

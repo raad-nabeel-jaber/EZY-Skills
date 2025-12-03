@@ -1,0 +1,346 @@
+body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+            background-color: white;
+            padding: 40px 20px;
+            direction: ltr;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            margin-top: 50px;
+            padding-bottom: 40px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-top: 30px;
+        }
+
+        .header .courses {
+            color: #374151;
+        }
+
+        .header .list {
+            color: #f97316;
+        }
+
+        .search-section {
+            margin-bottom: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            flex-wrap: wrap; /* allow wrapping on small screens */
+            border-bottom: 1px solid #e5e7eb;
+            padding-bottom: 15px;
+            width: 100%;
+        }
+
+        .search-box {
+            position: relative;
+            flex: 1 1 260px; /* grow/shrink with minimum */
+            min-width: 0;
+            order: 1;
+        }
+
+        .search-box input {
+            width: 100%;
+            max-width: 520px;
+            padding: 8px 15px 8px 36px;
+            box-sizing: border-box;
+            background-color: #f3f4f6;
+            border: 1px solid #e5e7eb;
+            border-radius: 6px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .search-box input::placeholder {
+            color: #9ca3af;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #9ca3af;
+            font-size: 14px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 18px;
+            flex: 1 1 300px;
+            justify-content: center;
+            order: 2;
+            flex-wrap: wrap;
+        }
+
+        .sort-dropdown {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: #6b7280;
+            flex: 0 0 auto;
+            order: 3;
+        }
+
+        .tab {
+            padding: 12px 0;
+            font-size: 15px;
+            font-weight: 500;
+            color: #6b7280;
+            cursor: pointer;
+            position: relative;
+            border: none;
+            background: none;
+        }
+
+        .tab.active {
+            color: #f97316;
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background-color: #f97316;
+        }
+
+        .sort-dropdown {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: #6b7280;
+        }
+
+        .sort-dropdown select {
+            padding: 5px 30px 5px 10px;
+            border: 1px solid #e5e7eb;
+            border-radius: 5px;
+            background-color: white;
+            color: #374151;
+            cursor: pointer;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); /* auto-fit for responsive packing */
+            gap: 20px;
+            margin-top: 20px;
+            margin-bottom: 60px;
+            width: 100%;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Slightly reduce gaps on small widths */
+        @media (max-width: 480px) {
+            .courses-grid {
+                gap: 12px;
+            }
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .course-header {
+            background: #003d7a;
+            padding: 30px 12px; /* reduce padding for small screens */
+            text-align: center;
+            height: 160px; /* default height */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        /* Make image scale nicely inside header */
+        .course-image {
+            width: auto;
+            max-width: 60%;
+            max-height: 120px;
+            object-fit: contain;
+            border-radius: 8px;
+        }
+
+        /* On small screens make header slightly shorter and image larger relative to header */
+        @media (max-width: 640px) {
+            .course-header {
+                height: 140px;
+                padding: 18px 10px;
+            }
+            .course-image {
+                max-width: 80%;
+                max-height: 100px;
+            }
+
+            /* Make controls stack vertically */
+            .search-section {
+                align-items: stretch;
+            }
+            .sort-dropdown {
+                align-self: stretch;
+                display: flex;
+                justify-content: space-between;
+            }
+
+            /* Buttons: stack / full width for readability */
+            .course-actions {
+                display: flex;
+                flex-direction: column;
+                gap: 8px;
+                align-items: stretch;
+                margin-bottom: 12px;
+            }
+            .btn-action {
+                width: 100%;
+                justify-content: center;
+            }
+            .btn-download {
+                width: 100%;
+            }
+
+            .course-title {
+                font-size: 18px;
+            }
+            .course-description {
+                font-size: 13px;
+                text-align: center;
+            }
+        }
+
+        /* Medium screens tweaks */
+        @media (min-width: 641px) and (max-width: 1023px) {
+            .course-header {
+                height: 180px;
+            }
+            .course-image {
+                max-width: 55%;
+                max-height: 130px;
+            }
+        }
+
+        /* Keep large-screen behaviour similar but ensure good spacing */
+        @media (min-width: 1200px) {
+            .courses-grid {
+                gap: 28px;
+            }
+            .course-header {
+                height: 200px;
+            }
+            .course-image {
+                max-width: 40%;
+                max-height: 150px;
+            }
+        }
+
+        /* Ensure buttons are accessible on all sizes */
+        .btn-action, .btn-download {
+            box-sizing: border-box;
+        }
+
+        .course-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .course-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: #1f2937;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .course-description {
+            font-size: 13px;
+            color: #6b7280;
+            line-height: 1.5;
+            text-align: center;
+            margin-bottom: 15px;
+            flex: 1;
+        }
+
+        .course-actions {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            justify-content: center;
+        }
+
+        .btn-action {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 8px 15px;
+            border: 2px solid #f97316;
+            border-radius: 6px;
+            background: white;
+            font-size: 12px;
+            color: #f97316;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        .btn-action:hover {
+            background: #f97316;
+            color: white;
+            border-color: #f97316;
+        }
+
+        .btn-download {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 12px;
+            background: #f97316;
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-download:hover {
+            background: #ea580c;
+        }
+
+        .icon {
+            width: 16px;
+            height: 16px;
+        }
